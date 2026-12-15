@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.1.8] - 2026-12-15
+
+- Added a code of conduct with community expectations and private reporting instructions. Linked it from the README and contributor guide.
+
 ## [v0.1.7] - 2026-12-15
 
 - Added a guide for local setup, running tests, and submitting pull requests, and linked it from the README.
@@ -35,6 +39,7 @@
 - Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
 - Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
 
+[v0.1.8]: https://www.npmjs.com/package/fixturefold/v/0.1.8
 [v0.1.7]: https://www.npmjs.com/package/fixturefold/v/0.1.7
 [v0.1.6]: https://www.npmjs.com/package/fixturefold/v/0.1.6
 [v0.1.5]: https://www.npmjs.com/package/fixturefold/v/0.1.5
