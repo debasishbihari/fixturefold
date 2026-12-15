@@ -1,9 +1,9 @@
 name: Dependabot auto-merge
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
 
 permissions: {}
 
@@ -11,28 +11,70 @@ jobs:
   auto-merge:
     if: >-
       github.repository == 'debasishbihari/fixturefold' &&
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      !github.event.pull_request.draft
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
-      pull-requests: write
+      pull-requests: read
 
     steps:
-      - name: Enable auto-merge
+      # This job has a write token and only reads pull request data through the API.
+      - name: Merge tested patch and minor updates
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          TEST_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          pr="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-            --json state,baseRefName,isDraft,headRefOid,autoMergeRequest)"
-
-          if jq -e --arg head "$PR_HEAD_SHA" '
-            .state == "OPEN" and .baseRefName == "main" and .isDraft == false and
-            .headRefOid == $head and .autoMergeRequest == null
-          ' <<< "$pr" > /dev/null; then
-            gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
-              --auto --squash --match-head-commit "$PR_HEAD_SHA"
+          pr_number="$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base=main -f head="$GITHUB_REPOSITORY_OWNER:$HEAD_BRANCH" |
+            jq -r --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" '
+              .[] | select(.user.login == "dependabot[bot]" and .draft == false and
+                .head.repo.full_name == $repo and .head.sha == $sha) | .number
+            ')"
+          if [[ -z "$pr_number" ]]; then
+            exit 0
           fi
+
+          # Dependabot records each dependency's update type in signed commit metadata.
+          commits="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls/$pr_number/commits")"
+          if ! ruby -rjson -ryaml -e '
+            commits = JSON.parse(STDIN.read).flatten(1)
+            allowed = %w[version-update:semver-patch version-update:semver-minor]
+            eligible = commits.last&.fetch("sha") == ENV.fetch("HEAD_SHA") && commits.all? do |entry|
+              commit = entry.fetch("commit")
+              next false unless entry.dig("author", "login") == "dependabot[bot]" &&
+                commit.dig("verification", "verified") == true
+
+              metadata = commit.fetch("message")[/^---\n(.*?)^\.\.\.$/m, 1]
+              next false unless metadata
+
+              document = YAML.safe_load(metadata)
+              next false unless document.is_a?(Hash)
+
+              updates = document["updated-dependencies"]
+              updates.is_a?(Array) && !updates.empty? && updates.all? do |update|
+                update.is_a?(Hash) && allowed.include?(update["update-type"])
+              end
+            rescue Psych::Exception
+              false
+            end
+            exit eligible
+          ' <<< "$commits"; then
+            echo "Leaving this pull request for manual review."
+            exit 0
+          fi
+
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TEST_RUN_ID/jobs" |
+            jq -e '
+              [.jobs[] | select(.conclusion == "success") | .name]
+              | index("test (20)") != null and index("test (24)") != null
+            ' > /dev/null
+
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$pr_number/merge" \
+            -f merge_method=squash -f sha="$HEAD_SHA" | jq -e '.merged == true'
