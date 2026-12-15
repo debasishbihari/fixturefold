@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.1.6] - 2026-12-15
+
+- Added a changelog for earlier releases and linked it from the README.
+
 ## [v0.1.5] - 2026-12-15
 
 - Added an MIT license badge to the README that links to the `LICENSE` file.
@@ -27,6 +31,7 @@
 - Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
 - Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
 
+[v0.1.6]: https://www.npmjs.com/package/fixturefold/v/0.1.6
 [v0.1.5]: https://www.npmjs.com/package/fixturefold/v/0.1.5
 [v0.1.4]: https://www.npmjs.com/package/fixturefold/v/0.1.4
 [v0.1.3]: https://www.npmjs.com/package/fixturefold/v/0.1.3
