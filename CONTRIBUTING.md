@@ -1,5 +1,7 @@
 # Contributing to Fixturefold
 
+Our community guidelines apply to everyone participating in Fixturefold. [Code of Conduct](https://github.com/debasishbihari/fixturefold/blob/main/CODE_OF_CONDUCT.md)
+
 ## Local setup
 
 Install Git and Node.js 20 or later. Fork Fixturefold on GitHub, then clone your fork and create a branch. Replace `YOUR-USERNAME` with your GitHub username. [Fork Fixturefold](https://github.com/debasishbihari/fixturefold/fork)
