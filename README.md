@@ -6,6 +6,8 @@
 
 Fixturefold trims a collection of JSON test fixtures while keeping a whole example of every shape it sees. Use it to keep a smaller set of representative API responses, event payloads, or snapshots.
 
+[Changelog](https://github.com/debasishbihari/fixturefold/blob/main/CHANGELOG.md)
+
 ## Install
 
 Fixturefold requires Node.js 20 or later. It ships as an ES module with TypeScript declarations and has zero runtime dependencies.

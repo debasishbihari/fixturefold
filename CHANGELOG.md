@@ -1,0 +1,35 @@
+# Changelog
+
+## [v0.1.5] - 2026-12-15
+
+- Added an MIT license badge to the README that links to the `LICENSE` file.
+
+## [v0.1.4] - 2026-12-15
+
+- Adopted the MIT license, added the `LICENSE` file, and set the npm license metadata to `MIT`.
+
+## [v0.1.3] - 2026-12-15
+
+- Added npm version and GitHub Actions test status badges to the README.
+- Documented how to publish future releases.
+
+## [v0.1.2] - 2026-12-15
+
+- Set up GitHub Actions to run tests on Node.js 20 and 24 on every push.
+- Automated npm publishing for GitHub releases using npm trusted publishing.
+
+## [v0.1.1] - 2026-12-15
+
+- Added the GitHub repository link to the npm package metadata.
+
+## [v0.1.0] - 2026-12-15
+
+- Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
+- Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
+
+[v0.1.5]: https://www.npmjs.com/package/fixturefold/v/0.1.5
+[v0.1.4]: https://www.npmjs.com/package/fixturefold/v/0.1.4
+[v0.1.3]: https://www.npmjs.com/package/fixturefold/v/0.1.3
+[v0.1.2]: https://www.npmjs.com/package/fixturefold/v/0.1.2
+[v0.1.1]: https://www.npmjs.com/package/fixturefold/v/0.1.1
+[v0.1.0]: https://www.npmjs.com/package/fixturefold/v/0.1.0
