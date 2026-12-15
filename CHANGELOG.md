@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.1.15] - 2026-12-15
+
+- Limited Dependabot auto-merge to patch and minor updates after the exact pull request commit passes the required Node.js 20 and 24 checks. Major and unclassified updates stay open for manual review.
+- Run the pull request tests when a draft is marked ready for review.
+
 ## [v0.1.14] - 2026-12-15
 
 - Enabled GitHub auto-merge for Dependabot pull requests into `main` after the required Node.js 20 and 24 checks pass.
@@ -64,6 +69,7 @@
 - Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
 - Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
 
+[v0.1.15]: https://www.npmjs.com/package/fixturefold/v/0.1.15
 [v0.1.14]: https://www.npmjs.com/package/fixturefold/v/0.1.14
 [v0.1.13]: https://www.npmjs.com/package/fixturefold/v/0.1.13
 [v0.1.12]: https://www.npmjs.com/package/fixturefold/v/0.1.12
