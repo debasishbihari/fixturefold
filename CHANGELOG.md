@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.1.13] - 2026-12-15
+
+- Updated the release guide for protected `main`. Release pull requests require passing tests on Node.js 20 and 24 before merge.
+
 ## [v0.1.12] - 2026-12-15
 
 - Extended the GitHub Actions test workflow to run on pull requests, including Dependabot PRs, as well as pushes.
@@ -56,6 +60,7 @@
 - Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
 - Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
 
+[v0.1.13]: https://www.npmjs.com/package/fixturefold/v/0.1.13
 [v0.1.12]: https://www.npmjs.com/package/fixturefold/v/0.1.12
 [v0.1.11]: https://www.npmjs.com/package/fixturefold/v/0.1.11
 [v0.1.10]: https://www.npmjs.com/package/fixturefold/v/0.1.10

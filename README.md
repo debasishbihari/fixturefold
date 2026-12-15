@@ -65,8 +65,9 @@ At each step, Fixturefold picks the fixture that adds the most uncovered observa
 
 ## Publishing releases
 
-1. Set the new version in `package.json`, run `npm test`, then commit and push the changes to `main`.
-2. Publish a GitHub release from that commit. Use a tag that matches the package version with a `v` prefix, such as `v0.1.3` for version `0.1.3`. [Create a release](https://github.com/debasishbihari/fixturefold/releases/new)
-3. Check the publish workflow. Once it succeeds, confirm the new version on npm. [Publish workflow](https://github.com/debasishbihari/fixturefold/actions/workflows/publish.yml) · [npm package](https://www.npmjs.com/package/fixturefold)
+1. Set the new version in `package.json`, run `npm test`, then commit the changes on a release branch and push it.
+2. Open a pull request into `main`. Verify that the Node.js 20 and 24 checks pass, then merge the pull request.
+3. Publish a GitHub release from the merged commit. Use a tag that matches the package version with a `v` prefix, such as `v0.1.3` for version `0.1.3`. [Create a release](https://github.com/debasishbihari/fixturefold/releases/new)
+4. Check the publish workflow. Once it succeeds, confirm the new version on npm. [Publish workflow](https://github.com/debasishbihari/fixturefold/actions/workflows/publish.yml) · [npm package](https://www.npmjs.com/package/fixturefold)
 
 The release workflow reruns the tests and publishes through npm trusted publishing. Stable releases use the `latest` tag, and prereleases use `next`. npm may take a few minutes to list the version.
