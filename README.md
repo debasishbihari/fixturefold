@@ -6,7 +6,7 @@
 
 Fixturefold trims a collection of JSON test fixtures while keeping a whole example of every shape it sees. Use it to keep a smaller set of representative API responses, event payloads, or snapshots.
 
-[Changelog](https://github.com/debasishbihari/fixturefold/blob/main/CHANGELOG.md) · [Contributing](https://github.com/debasishbihari/fixturefold/blob/main/CONTRIBUTING.md) · [Code of Conduct](https://github.com/debasishbihari/fixturefold/blob/main/CODE_OF_CONDUCT.md)
+[Changelog](https://github.com/debasishbihari/fixturefold/blob/main/CHANGELOG.md) · [Contributing](https://github.com/debasishbihari/fixturefold/blob/main/CONTRIBUTING.md) · [Code of Conduct](https://github.com/debasishbihari/fixturefold/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/debasishbihari/fixturefold/blob/main/SECURITY.md)
 
 ## Install
 
