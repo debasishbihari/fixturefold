@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.1.11] - 2026-12-15
+
+- Configured Dependabot to check GitHub Actions dependencies weekly and open pull requests for available updates.
+
 ## [v0.1.10] - 2026-12-15
 
 - Added GitHub issue templates for bug reports and feature requests.
@@ -48,6 +52,7 @@
 - Released `foldFixtures`, which selects representative JSON fixtures while preserving every observed structural shape.
 - Included a JavaScript ESM API, TypeScript declarations, and a CLI for Node.js 20 and later.
 
+[v0.1.11]: https://www.npmjs.com/package/fixturefold/v/0.1.11
 [v0.1.10]: https://www.npmjs.com/package/fixturefold/v/0.1.10
 [v0.1.9]: https://www.npmjs.com/package/fixturefold/v/0.1.9
 [v0.1.8]: https://www.npmjs.com/package/fixturefold/v/0.1.8
