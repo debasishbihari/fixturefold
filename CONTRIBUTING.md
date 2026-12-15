@@ -22,7 +22,7 @@ Run the full library and CLI test suite from the repository root.
 npm test
 ```
 
-To run a single test file, use `node --test test/fold-fixtures.test.js` or `node --test test/cli.test.js`. GitHub Actions tests pushes on Node.js 20 and 24.
+To run a single test file, use `node --test test/fold-fixtures.test.js` or `node --test test/cli.test.js`. GitHub Actions tests pushes and pull requests on Node.js 20 and 24.
 
 ## Submitting a pull request
 
