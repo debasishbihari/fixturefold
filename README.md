@@ -1,5 +1,8 @@
 # Fixturefold
 
+[![npm version](https://img.shields.io/npm/v/fixturefold)](https://www.npmjs.com/package/fixturefold)
+[![GitHub Actions test status](https://github.com/debasishbihari/fixturefold/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/debasishbihari/fixturefold/actions/workflows/test.yml)
+
 Fixturefold trims a collection of JSON test fixtures while keeping a whole example of every shape it sees. Use it to keep a smaller set of representative API responses, event payloads, or snapshots.
 
 ## Install
@@ -56,3 +59,11 @@ Fixturefold records observations independently at each structural path, starting
 - Arrays record whether they are empty or nonempty. Their elements share a structural path regardless of index, and that path is distinct from an object property literally named `*`.
 
 At each step, Fixturefold picks the fixture that adds the most uncovered observations, breaking ties in favor of the earlier fixture. It returns the selected fixtures in their original order. This greedy strategy can retain more fixtures than a globally minimal solution, including the full input.
+
+## Publishing releases
+
+1. Set the new version in `package.json`, run `npm test`, then commit and push the changes to `main`.
+2. Publish a GitHub release from that commit. Use a tag that matches the package version with a `v` prefix, such as `v0.1.3` for version `0.1.3`. [Create a release](https://github.com/debasishbihari/fixturefold/releases/new)
+3. Check the publish workflow. Once it succeeds, confirm the new version on npm. [Publish workflow](https://github.com/debasishbihari/fixturefold/actions/workflows/publish.yml) · [npm package](https://www.npmjs.com/package/fixturefold)
+
+The release workflow reruns the tests and publishes through npm trusted publishing. Stable releases use the `latest` tag, and prereleases use `next`. npm may take a few minutes to list the version.
