@@ -2,6 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/fixturefold)](https://www.npmjs.com/package/fixturefold)
 [![GitHub Actions test status](https://github.com/debasishbihari/fixturefold/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/debasishbihari/fixturefold/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/github/license/debasishbihari/fixturefold)](https://github.com/debasishbihari/fixturefold/blob/main/LICENSE)
 
 Fixturefold trims a collection of JSON test fixtures while keeping a whole example of every shape it sees. Use it to keep a smaller set of representative API responses, event payloads, or snapshots.
 
