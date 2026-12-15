@@ -1,6 +1,6 @@
 {
   "name": "fixturefold",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Shrink JSON fixture collections while keeping every observed shape.",
   "repository": {
     "type": "git",
